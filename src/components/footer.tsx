@@ -2,6 +2,7 @@
 
 import { Box, Typography } from '@mui/material';
 import { GitHub, LinkedIn } from '@mui/icons-material';
+import {title} from "../constants.ts";
 
 export default function Footer() {
     return (
@@ -18,7 +19,7 @@ export default function Footer() {
             {/* Brand */}
             <div>
                 <h2 style={{ fontFamily: 'Arial', marginBottom: '10px' }}>
-                    AgentLabs
+                    AgentLabs {title}
                 </h2>
                 <p style={{ fontSize: '12px', opacity: 0.7 }}>
                     We build scalable things fast.
