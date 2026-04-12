@@ -127,6 +127,23 @@ This file exports:
 
 Do not place these inside the component file unless necessary.
 
+**Constants must never be declared inside the component function body.** This includes derived values like `new Date().getFullYear()`, computed strings, or any value that does not depend on props, state, or hooks. Extract them to the helper file as module-level exports.
+
+Correct:
+```ts
+// myComponent-helpers.ts
+export const currentYear = new Date().getFullYear();
+```
+
+Incorrect:
+```tsx
+// MyComponent.tsx
+export const MyComponent = () => {
+    const year = new Date().getFullYear(); // ❌ belongs in helpers
+    ...
+}
+```
+
 ## BARREL FILE RULES
 
 All top-level reusable folders inside /src must contain barrel files:
@@ -195,6 +212,32 @@ Always:
 - prefer explicit typing
 - avoid implicit any
 - favor predictable type contracts
+
+## ARRAY CHILDREN RULE
+
+When rendering `.map()` output as children of a component, always wrap in a React fragment. This prevents the TypeScript error `Type JSX.Element[] is not assignable to type React.ReactNode`, which occurs because some MUI components type `children` strictly and do not accept raw arrays.
+
+Correct:
+```tsx
+<Stack spacing={1}>
+    <>
+        {items.map(({label, href}) => (
+            <Link key={label} href={href}>{label}</Link>
+        ))}
+    </>
+</Stack>
+```
+
+Incorrect:
+```tsx
+<Stack spacing={1}>
+    {items.map(({label, href}) => (
+        <Link key={label} href={href}>{label}</Link>
+    ))}
+</Stack>
+```
+
+Apply this pattern consistently whenever `.map()` is used directly inside a JSX parent — including `Stack`, `Box`, `Grid`, or any MUI container.
 
 ## STYLING RULES
 
