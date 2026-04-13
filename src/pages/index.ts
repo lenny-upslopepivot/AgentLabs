@@ -1,2 +1,4 @@
-// Export page components here as they are created
-// e.g. export { Home } from './home';
+export { default as Home } from './Home';
+export { default as About } from './About';
+export { default as OurWork } from './OurWork';
+export { default as Contact } from './Contact';
